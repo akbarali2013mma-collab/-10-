@@ -1,0 +1,32 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Student formasi{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+
+        <div class="card border-0 shadow p-4">
+            <h2 class="fw-bold mb-4">{{ title }}</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="btn btn-success">
+                    Saqlash
+                </button>
+
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    Bekor qilish
+                </a>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

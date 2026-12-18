@@ -1,0 +1,95 @@
+
+{% extends 'base.html' %}
+
+{% block title %}IT Academy | Bosh sahifa{% endblock %}
+
+{% block content %}
+
+<div class="hero text-center">
+    <h1 class="display-4 fw-bold">IT Academy</h1>
+    <h4>Kelajak kasbini bugun o'rganing!</h4>
+    <p class="mt-3">Professional IT kurslari va tajribali ustozlar.</p>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-5 mb-4">
+    <h2 class="fw-bold">Bizning yo'nalishlar</h2>
+
+    {% if request.user.is_staff %}
+        <a href="{% url 'course_create' %}" class="btn btn-primary">
+            + Yangi kurs
+        </a>
+    {% endif %}
+</div>
+
+<div class="row g-4">
+
+    {% for course in courses %}
+        <div class="col-md-4">
+            <div class="card course-card shadow-sm">
+
+                {% if course.image %}
+                    <img src="{{ course.image }}" class="card-img-top" alt="{{ course.name }}">
+                {% else %}
+                    <div class="bg-primary text-white text-center py-5">
+                        <h2>{{ course.name }}</h2>
+                    </div>
+                {% endif %}
+
+                <div class="card-body p-4">
+                    <h4 class="fw-bold">{{ course.name }}</h4>
+
+                    <p class="text-muted">
+                        {{ course.description|truncatewords:15 }}
+                    </p>
+
+                    <p>
+                        <strong>O'qituvchi:</strong>
+                        {{ course.teacher }}
+                    </p>
+
+                    <p>
+                        <strong>Davomiyligi:</strong>
+                        {{ course.duration }}
+                    </p>
+
+                    <p>
+                        <strong>Studentlar:</strong>
+                        {{ course.students.count }} ta
+                    </p>
+
+                    <a href="{% url 'course_detail' course.pk %}"
+                       class="btn btn-primary w-100">
+                        Batafsil ko'rish
+                    </a>
+
+                    {% if request.user.is_staff %}
+                        <div class="d-flex gap-2 mt-2">
+                            <a href="{% url 'course_update' course.pk %}"
+                               class="btn btn-warning w-50">
+                                Tahrirlash
+                            </a>
+
+                            <a href="{% url 'course_delete' course.pk %}"
+                               class="btn btn-danger w-50">
+                                O'chirish
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    {% empty %}
+        <div class="col-12 text-center py-5">
+            <h4>Hozircha kurslar mavjud emas.</h4>
+            {% if request.user.is_staff %}
+                <a href="{% url 'course_create' %}" class="btn btn-primary mt-3">
+                    Birinchi kursni qo'shish
+                </a>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
